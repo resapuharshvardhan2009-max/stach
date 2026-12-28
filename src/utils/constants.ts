@@ -1,0 +1,138 @@
+import type { Folder, FolderColorKey, FolderColorStyle } from '../types/stash';
+
+export const FOLDER_COLORS: Record<FolderColorKey, FolderColorStyle> = {
+  lavender: {
+    key: 'lavender',
+    label: 'Lavender',
+    swatch: '#c4b5fd',
+    tabBg: '#b8a5fb',
+    bodyBg: 'linear-gradient(145deg, #ede9fe 0%, #dcd2fe 100%)',
+    tabBgDark: '#5b459e',
+    bodyBgDark: 'linear-gradient(145deg, #352958 0%, #2a2146 100%)',
+    tintCard: '#f4f1ff',
+    tintCardDark: '#231c38',
+    accentText: '#4c1d95',
+    accentTextDark: '#ddd6fe',
+    border: '#d6cbff',
+    borderDark: '#4f3f7a',
+  },
+  lime: {
+    key: 'lime',
+    label: 'Lime',
+    swatch: '#bef264',
+    tabBg: '#a9e64c',
+    bodyBg: 'linear-gradient(145deg, #f0fddb 0%, #d8f7a6 100%)',
+    tabBgDark: '#4b6e24',
+    bodyBgDark: 'linear-gradient(145deg, #273818 0%, #1f2d14 100%)',
+    tintCard: '#f5fee7',
+    tintCardDark: '#1c2814',
+    accentText: '#365314',
+    accentTextDark: '#d9f99d',
+    border: '#c7f086',
+    borderDark: '#466427',
+  },
+  peach: {
+    key: 'peach',
+    label: 'Peach',
+    swatch: '#fdba74',
+    tabBg: '#fda95c',
+    bodyBg: 'linear-gradient(145deg, #fff1e6 0%, #ffd6b8 100%)',
+    tabBgDark: '#8b4d2b',
+    bodyBgDark: 'linear-gradient(145deg, #43281d 0%, #342018 100%)',
+    tintCard: '#fff5ed',
+    tintCardDark: '#2d1c16',
+    accentText: '#7c2d12',
+    accentTextDark: '#fed7aa',
+    border: '#fdcfa9',
+    borderDark: '#71432b',
+  },
+  sky: {
+    key: 'sky',
+    label: 'Sky',
+    swatch: '#7dd3fc',
+    tabBg: '#67c8fa',
+    bodyBg: 'linear-gradient(145deg, #e7f6ff 0%, #c6e9ff 100%)',
+    tabBgDark: '#2b5f7e',
+    bodyBgDark: 'linear-gradient(145deg, #1b3242 0%, #162836 100%)',
+    tintCard: '#eff9ff',
+    tintCardDark: '#152430',
+    accentText: '#0c4a6e',
+    accentTextDark: '#bae6fd',
+    border: '#b8e4fc',
+    borderDark: '#2f5a75',
+  },
+  butter: {
+    key: 'butter',
+    label: 'Butter',
+    swatch: '#fde047',
+    tabBg: '#fbd328',
+    bodyBg: 'linear-gradient(145deg, #fefce6 0%, #fef0a6 100%)',
+    tabBgDark: '#73611d',
+    bodyBgDark: 'linear-gradient(145deg, #3a3116 0%, #2d2612 100%)',
+    tintCard: '#fefdec',
+    tintCardDark: '#272112',
+    accentText: '#713f12',
+    accentTextDark: '#fef08a',
+    border: '#fce586',
+    borderDark: '#66561f',
+  },
+  berry: {
+    key: 'berry',
+    label: 'Berry',
+    swatch: '#f9a8d4',
+    tabBg: '#f68ec7',
+    bodyBg: 'linear-gradient(145deg, #fdf0f7 0%, #fbcfe8 100%)',
+    tabBgDark: '#7d365c',
+    bodyBgDark: 'linear-gradient(145deg, #3e1f32 0%, #311928 100%)',
+    tintCard: '#fef5fa',
+    tintCardDark: '#2a1623',
+    accentText: '#831843',
+    accentTextDark: '#fbcfe8',
+    border: '#f8c3e2',
+    borderDark: '#6d3354',
+  },
+};
+
+export const FOLDER_COLOR_LIST: FolderColorStyle[] = Object.values(FOLDER_COLORS);
+
+export const STICKER_EMOJIS: string[] = [
+  '💡', '👟', '🤫', '🎧', '📸', '📝',
+  '🌟', '🎨', '🍿', '🧃', '🫧', '🌈',
+  '🫶', '🔥', '🧠', '💌', '🎮', '🪴',
+  '🪩', '🧸', '🍰', '✈️', '🔑', '📎',
+];
+
+export const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB per file for smooth local encryption
+
+export const DEFAULT_STARTER_FOLDERS: Folder[] = [
+  {
+    id: 'starter-ideas',
+    name: 'Ideas',
+    emoji: '💡',
+    color: 'lime',
+    createdAt: 1700000000000,
+  },
+  {
+    id: 'starter-inspo',
+    name: 'Inspo',
+    emoji: '🎧',
+    color: 'lavender',
+    createdAt: 1700000001000,
+  },
+  {
+    id: 'starter-private',
+    name: 'Secrets',
+    emoji: '🤫',
+    color: 'peach',
+    createdAt: 1700000002000,
+  },
+];
+
+export const CONFETTI_PALETTE = [
+  '#c4b5fd',
+  '#bef264',
+  '#fdba74',
+  '#f9a8d4',
+  '#7dd3fc',
+  '#fde047',
+];

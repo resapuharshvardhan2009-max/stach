@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #faf9fd;
+    color: #1c1824;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .dark body {
+    background-color: #110f17;
+    color: #f4f1f9;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Ambient soft lavender, lime, peach canvas wash */
+.stash-canvas-bg {
+  background-image:
+    radial-gradient(at 8% 4%, rgba(216, 198, 255, 0.42) 0px, transparent 46%),
+    radial-gradient(at 92% 10%, rgba(255, 206, 180, 0.36) 0px, transparent 44%),
+    radial-gradient(at 52% 96%, rgba(214, 246, 184, 0.34) 0px, transparent 48%);
+}
+
+.dark .stash-canvas-bg {
+  background-image:
+    radial-gradient(at 8% 4%, rgba(124, 92, 196, 0.22) 0px, transparent 46%),
+    radial-gradient(at 92% 10%, rgba(196, 118, 86, 0.16) 0px, transparent 44%),
+    radial-gradient(at 52% 96%, rgba(114, 166, 82, 0.14) 0px, transparent 48%);
+}
+
+/* Playful micro-animations (compositor-only: transform & opacity) */
+@keyframes folderBounce {
+  0% { transform: scale(1) translateY(0); }
+  30% { transform: scale(1.06, 0.94) translateY(2px); }
+  55% { transform: scale(0.97, 1.04) translateY(-6px); }
+  80% { transform: scale(1.02, 0.99) translateY(-1px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes notePopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.02) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sheetSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalFadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 40px), var(--ty, -220px), 0) rotate(var(--rot, 540deg)) scale(0.75);
+  }
+}
+
+@keyframes lockShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.animate-folder-bounce {
+  animation: folderBounce 460ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-note-pop {
+  animation: notePopIn 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-fade {
+  animation: modalFadeIn 180ms ease both;
+}
+
+.animate-lock-shake {
+  animation: lockShake 360ms ease both;
+}
+
+.confetti-piece {
+  animation: confettiFall var(--dur, 1100ms) cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) forwards;
+}
+
+/* Mobile bottom bar safe-area padding */
+.pb-safe {
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars on horizontal sticker rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-folder-bounce,
+  .animate-note-pop,
+  .animate-sheet-up,
+  .animate-modal-fade,
+  .animate-lock-shake,
+  .confetti-piece {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

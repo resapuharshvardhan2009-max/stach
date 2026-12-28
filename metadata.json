@@ -1,0 +1,6 @@
+{
+  "name": "Stash",
+  "description": "A playful, private, passphrase-locked stash for your notes, ideas, and files with customizable sticker folders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
